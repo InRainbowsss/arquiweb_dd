@@ -3,6 +3,8 @@ package com.empresa.entity;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -27,19 +29,23 @@ public class CitaMedica {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "idCita")
     private Integer idCita;
-
+    
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idPaciente", nullable = false)
     private Usuario paciente;
 
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idDoctor", nullable = false)
     private Usuario doctor;
 
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idTipoCita", nullable = false)
     private DataCatalogo tipoCita;
 
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idEstadoCita", nullable = false)
     private DataCatalogo estadoCita;

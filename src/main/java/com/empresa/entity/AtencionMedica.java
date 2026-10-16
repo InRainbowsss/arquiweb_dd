@@ -2,6 +2,8 @@ package com.empresa.entity;
 
 import java.math.BigDecimal;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -27,10 +29,12 @@ public class AtencionMedica {
     @Column(name = "idAtencion")
     private Integer idAtencion;
 
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idCita", nullable = false)
     private CitaMedica citaMedica;
 
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idTipoDiagnostico", nullable = false)
     private DataCatalogo tipoDiagnostico;

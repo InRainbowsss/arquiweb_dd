@@ -2,7 +2,6 @@ package com.empresa.controller;
 
 import java.util.List;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -21,11 +20,10 @@ import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequiredArgsConstructor
-@RequestMapping("/url/dataCatalogo")
+@RequestMapping("/api/dataCatalogo")
 public class DataCatalogoController {
 
-    @Autowired
-    private DataCatalogoService service;
+    private final DataCatalogoService service;
 
     @GetMapping
     public ResponseEntity<List<DataCatalogo>> listar() {

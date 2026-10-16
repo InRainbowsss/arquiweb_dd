@@ -8,6 +8,8 @@ import lombok.AllArgsConstructor;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -20,6 +22,7 @@ public class RecetaMedica {
     @Column(name = "idReceta")
     private Integer idReceta;
 
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idAtencion", nullable = false)
     private AtencionMedica atencionMedica;
@@ -36,10 +39,12 @@ public class RecetaMedica {
     @Column(name = "estado", length = 45)
     private String estado;
 
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idUsuarioRegistrado", nullable = false)
     private Usuario usuarioRegistrado;
 
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idUsuarioActualizado")
     private Usuario usuarioActualizado;
