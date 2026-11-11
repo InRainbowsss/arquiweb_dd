@@ -53,7 +53,13 @@ public class SecurityConfig   {
         .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .authorizeHttpRequests(
         		auth -> auth.requestMatchers("/api/auth/**").permitAll()
-        					.requestMatchers("/api/revistas/**").permitAll()
+        					.requestMatchers("/api/atencionMedica/**").permitAll()
+        					.requestMatchers("/api/citaMedica/**").permitAll()
+        					.requestMatchers("/api/dataCatalogo/**").permitAll()
+        					.requestMatchers("/api/especialidadMedica/**").permitAll()
+        					.requestMatchers("/api/historiaClinica/**").permitAll()
+        					.requestMatchers("/api/horarioMedico/**").permitAll()
+        					.requestMatchers("/api/usuario/**").permitAll()
         .anyRequest()
         .authenticated());
         
