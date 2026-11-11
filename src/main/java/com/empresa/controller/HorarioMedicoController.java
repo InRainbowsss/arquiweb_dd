@@ -11,6 +11,7 @@ import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/horarioMedico")
+@CrossOrigin("http://localhost:4200")
 @RequiredArgsConstructor
 public class HorarioMedicoController {
 
