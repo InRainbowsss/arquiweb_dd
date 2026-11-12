@@ -40,7 +40,7 @@ CREATE TABLE `atencion_medica` (
   KEY `fk_atencion_tipo_diag_idx` (`idTipoDiagnostico`),
   CONSTRAINT `fk_atencion_cita` FOREIGN KEY (`idCita`) REFERENCES `cita_medica` (`idCita`),
   CONSTRAINT `fk_atencion_tipo_diag` FOREIGN KEY (`idTipoDiagnostico`) REFERENCES `datacatalogo` (`idDataCatalogo`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -49,7 +49,7 @@ CREATE TABLE `atencion_medica` (
 
 LOCK TABLES `atencion_medica` WRITE;
 /*!40000 ALTER TABLE `atencion_medica` DISABLE KEYS */;
-INSERT INTO `atencion_medica` VALUES (1,1,10,'Mareos leves y fatiga durante la mañana.','I10 - Hipertensión primaria (esencial).','Dieta baja en sodio, ejercicios aeróbicos y medicación.',68.50,'135/85',36.60,'1');
+INSERT INTO `atencion_medica` VALUES (1,1,10,'Mareos leves y fatiga durante la mañana.','I10 - Hipertensión primaria (esencial).','Dieta baja en sodio, ejercicios aeróbicos y medicación.',68.50,'135/85',36.60,'1'),(2,2,9,'Mareos leves y fatiga durante la mañana.','I10 - Hipertensión primaria (esencial).','Dieta baja en sodio y control semanal.',68.50,'135/85',36.60,'1');
 /*!40000 ALTER TABLE `atencion_medica` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -65,7 +65,7 @@ CREATE TABLE `catalogo` (
   `descripcion` text,
   `estado` varchar(45) DEFAULT NULL,
   PRIMARY KEY (`idCatalogo`)
-) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=8 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -74,7 +74,7 @@ CREATE TABLE `catalogo` (
 
 LOCK TABLES `catalogo` WRITE;
 /*!40000 ALTER TABLE `catalogo` DISABLE KEYS */;
-INSERT INTO `catalogo` VALUES (1,'Especialidades Médicas','1'),(2,'Tipos de Cita','1'),(3,'Estados de Cita','1'),(4,'Tipos de Diagnóstico','1'),(5,'Vías de Administración','1');
+INSERT INTO `catalogo` VALUES (1,'Especialidades Médicas','1'),(2,'Tipos de Cita','1'),(3,'Estados de Cita','1'),(4,'Tipos de Diagnóstico','1'),(5,'Vías de Administración','1'),(6,'Grupos Sanguíneos','1'),(7,'Días de la Semana','1');
 /*!40000 ALTER TABLE `catalogo` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -104,7 +104,7 @@ CREATE TABLE `cita_medica` (
   CONSTRAINT `fk_cita_estado` FOREIGN KEY (`idEstadoCita`) REFERENCES `datacatalogo` (`idDataCatalogo`),
   CONSTRAINT `fk_cita_paciente` FOREIGN KEY (`idPaciente`) REFERENCES `usuario` (`idUsuario`),
   CONSTRAINT `fk_cita_tipo` FOREIGN KEY (`idTipoCita`) REFERENCES `datacatalogo` (`idDataCatalogo`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -113,7 +113,7 @@ CREATE TABLE `cita_medica` (
 
 LOCK TABLES `cita_medica` WRITE;
 /*!40000 ALTER TABLE `cita_medica` DISABLE KEYS */;
-INSERT INTO `cita_medica` VALUES (1,3,2,4,7,'2026-09-15','09:00:00','Chequeo general y palpitaciones ocasionales.','1'),(2,3,2,4,6,'2026-09-22','10:30:00','Control de presión arterial.','1');
+INSERT INTO `cita_medica` VALUES (1,3,2,4,7,'2026-09-15','09:00:00','Chequeo general y palpitaciones ocasionales.','1'),(2,3,2,4,6,'2026-09-22','10:30:00','Control de presión arterial.','1'),(3,3,2,4,6,'2026-11-20','09:00:00','Control de presión arterial.','1');
 /*!40000 ALTER TABLE `cita_medica` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -132,7 +132,7 @@ CREATE TABLE `datacatalogo` (
   PRIMARY KEY (`idDataCatalogo`),
   KEY `fk_DataCatalogo_catalogo1_idx` (`idCatalogo`),
   CONSTRAINT `fk_DataCatalogo_catalogo1` FOREIGN KEY (`idCatalogo`) REFERENCES `catalogo` (`idCatalogo`)
-) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=32 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -141,7 +141,7 @@ CREATE TABLE `datacatalogo` (
 
 LOCK TABLES `datacatalogo` WRITE;
 /*!40000 ALTER TABLE `datacatalogo` DISABLE KEYS */;
-INSERT INTO `datacatalogo` VALUES (1,'Cardiología','1',1),(2,'Pediatría','1',1),(3,'Medicina General','1',1),(4,'Presencial','1',2),(5,'Virtual / Telemedicina','1',2),(6,'Programada','1',3),(7,'Atendida','1',3),(8,'Cancelada','1',3),(9,'Presuntivo','1',4),(10,'Definitivo','1',4),(11,'Vía Oral','1',5),(12,'Intravenosa','1',5),(13,'Tópica','1',5);
+INSERT INTO `datacatalogo` VALUES (1,'Cardiología','1',1),(2,'Pediatría','1',1),(3,'Medicina General','1',1),(4,'Presencial','1',2),(5,'Virtual / Telemedicina','1',2),(6,'Programada','1',3),(7,'Atendida','1',3),(8,'Cancelada','1',3),(9,'Presuntivo','1',4),(10,'Definitivo','1',4),(11,'Vía Oral','1',5),(12,'Intravenosa','1',5),(13,'Tópica','1',5),(17,'A+','1',6),(18,'A-','1',6),(19,'B+','1',6),(20,'B-','1',6),(21,'AB+','1',6),(22,'AB-','1',6),(23,'O+','1',6),(24,'O-','1',6),(25,'Lunes','1',7),(26,'Martes','1',7),(27,'Miércoles','1',7),(28,'Jueves','1',7),(29,'Viernes','1',7),(30,'Sábado','1',7),(31,'Domingo','1',7);
 /*!40000 ALTER TABLE `datacatalogo` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -197,7 +197,7 @@ CREATE TABLE `especialidad_medica` (
   KEY `fk_esp_datacatalogo_idx` (`idEspecialidadTipo`),
   CONSTRAINT `fk_esp_datacatalogo` FOREIGN KEY (`idEspecialidadTipo`) REFERENCES `datacatalogo` (`idDataCatalogo`),
   CONSTRAINT `fk_esp_doctor` FOREIGN KEY (`idDoctor`) REFERENCES `usuario` (`idUsuario`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -206,7 +206,7 @@ CREATE TABLE `especialidad_medica` (
 
 LOCK TABLES `especialidad_medica` WRITE;
 /*!40000 ALTER TABLE `especialidad_medica` DISABLE KEYS */;
-INSERT INTO `especialidad_medica` VALUES (1,2,1,'CMP-58492','1'),(2,2,3,'CMP-58492','1');
+INSERT INTO `especialidad_medica` VALUES (1,2,1,'CMP-58492','1'),(2,2,3,'CMP-58492','1'),(3,2,1,'CMP-58492','1');
 /*!40000 ALTER TABLE `especialidad_medica` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -221,15 +221,17 @@ CREATE TABLE `historia_clinica` (
   `idHistoriaClinica` int NOT NULL AUTO_INCREMENT,
   `idPaciente` int NOT NULL,
   `numeroHistoria` varchar(20) NOT NULL,
-  `grupoSanguineo` varchar(10) DEFAULT NULL,
+  `idGrupoSanguineo` int NOT NULL,
   `alergias` text,
   `antecedentes` text,
   `estado` varchar(45) DEFAULT '1',
   PRIMARY KEY (`idHistoriaClinica`),
   UNIQUE KEY `numeroHistoria_UNIQUE` (`numeroHistoria`),
   KEY `fk_hist_paciente_idx` (`idPaciente`),
+  KEY `fk_hist_grupo_sang_idx` (`idGrupoSanguineo`),
+  CONSTRAINT `fk_hist_grupo_sang` FOREIGN KEY (`idGrupoSanguineo`) REFERENCES `datacatalogo` (`idDataCatalogo`),
   CONSTRAINT `fk_hist_paciente` FOREIGN KEY (`idPaciente`) REFERENCES `usuario` (`idUsuario`)
-) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -238,7 +240,7 @@ CREATE TABLE `historia_clinica` (
 
 LOCK TABLES `historia_clinica` WRITE;
 /*!40000 ALTER TABLE `historia_clinica` DISABLE KEYS */;
-INSERT INTO `historia_clinica` VALUES (1,3,'HC-2026-0001','O+','Alergia a la Penicilina','Hipertensión arterial en rama familiar materna.','1');
+INSERT INTO `historia_clinica` VALUES (1,3,'HC-2026-0001',23,'Alergia a la Penicilina','Hipertensión arterial en rama familiar materna.','1'),(2,3,'HC-2026-0002',23,'Alergia a la Penicilina','Hipertensión arterial en rama familiar materna.','1');
 /*!40000 ALTER TABLE `historia_clinica` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -252,15 +254,17 @@ DROP TABLE IF EXISTS `horario_medico`;
 CREATE TABLE `horario_medico` (
   `idHorario` int NOT NULL AUTO_INCREMENT,
   `idDoctor` int NOT NULL,
-  `diaSemana` int NOT NULL,
+  `idDiaSemana` int NOT NULL,
   `horaInicio` time NOT NULL,
   `horaFin` time NOT NULL,
   `consultorio` varchar(45) DEFAULT NULL,
   `estado` varchar(45) DEFAULT '1',
   PRIMARY KEY (`idHorario`),
   KEY `fk_hor_doctor_idx` (`idDoctor`),
+  KEY `fk_hor_dia_semana_idx` (`idDiaSemana`),
+  CONSTRAINT `fk_hor_dia_semana` FOREIGN KEY (`idDiaSemana`) REFERENCES `datacatalogo` (`idDataCatalogo`),
   CONSTRAINT `fk_hor_doctor` FOREIGN KEY (`idDoctor`) REFERENCES `usuario` (`idUsuario`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb3;
+) ENGINE=InnoDB AUTO_INCREMENT=4 DEFAULT CHARSET=utf8mb3;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -269,7 +273,7 @@ CREATE TABLE `horario_medico` (
 
 LOCK TABLES `horario_medico` WRITE;
 /*!40000 ALTER TABLE `horario_medico` DISABLE KEYS */;
-INSERT INTO `horario_medico` VALUES (1,2,1,'08:00:00','13:00:00','Consultorio 201','1'),(2,2,3,'14:00:00','18:00:00','Consultorio 201','1');
+INSERT INTO `horario_medico` VALUES (1,2,25,'08:00:00','13:00:00','Consultorio 201','1'),(2,2,27,'14:00:00','18:00:00','Consultorio 201','1'),(3,2,26,'08:00:00','13:00:00','Consultorio 201','1');
 /*!40000 ALTER TABLE `horario_medico` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -451,4 +455,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-11 23:59:36
+-- Dump completed on 2026-11-12 15:56:33
