@@ -34,8 +34,10 @@ public class HorarioMedico {
     @JoinColumn(name = "idDoctor", nullable = false)
     private Usuario doctor;
 
-    @Column(name = "diaSemana", nullable = false)
-    private Integer diaSemana;
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idDiaSemana", nullable = false)
+    private DataCatalogo diaSemana;
 
     @Column(name = "horaInicio", nullable = false)
     private LocalTime horaInicio;

@@ -35,8 +35,10 @@ public class HistoriaClinica {
     @Column(name = "numeroHistoria", nullable = false, length = 20, unique = true)
     private String numeroHistoria;
 
-    @Column(name = "grupoSanguineo", length = 10)
-    private String grupoSanguineo;
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idGrupoSanguineo", nullable = false)
+    private DataCatalogo grupoSanguineo;
 
     @Column(name = "alergias", columnDefinition = "TEXT")
     private String alergias;
