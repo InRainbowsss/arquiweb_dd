@@ -2,6 +2,8 @@ package com.empresa.entity;
 
 import java.time.LocalDateTime;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -22,6 +24,7 @@ public class Usuario {
 	private String apellidos;
 	private String dni;
 	private String login;
+	@JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
 	private String password;
 	private String correo;
 	private LocalDateTime fechaRegistro;

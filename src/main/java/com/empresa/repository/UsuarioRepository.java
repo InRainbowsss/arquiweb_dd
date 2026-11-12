@@ -22,6 +22,9 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Integer>{
     @Query("SELECT DISTINCT r FROM Rol r, UsuarioHasRol ur WHERE r.idRol = ur.rol.idRol AND ur.usuario.idUsuario = :idUsuario")
     List<Rol> traerRolesDeUsuario(@Param("idUsuario") int idUsuario);
     
+    @Query("SELECT DISTINCT u FROM Usuario u, UsuarioHasRol ur WHERE ur.usuario.idUsuario = u.idUsuario AND ur.rol.idRol = :idRol ORDER BY u.apellidos, u.nombres")
+    List<Usuario> listaPorRol(@Param("idRol") int idRol);
+
     Optional<Usuario> findByLogin(String login);
 
 

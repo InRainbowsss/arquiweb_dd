@@ -17,11 +17,12 @@ import org.springframework.web.bind.annotation.RestController;
 import com.empresa.entity.DataCatalogo;
 import com.empresa.service.DataCatalogoService;
 
+import com.empresa.util.AppSettings;
 import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/dataCatalogo")
-@CrossOrigin("http://localhost:4200")
+@CrossOrigin(AppSettings.URL_CROSS_ORIGIN)
 @RequiredArgsConstructor
 public class DataCatalogoController {
 

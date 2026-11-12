@@ -60,6 +60,7 @@ public class SecurityConfig   {
         					.requestMatchers("/api/historiaClinica/**").permitAll()
         					.requestMatchers("/api/horarioMedico/**").permitAll()
         					.requestMatchers("/api/usuario/**").permitAll()
+        					.requestMatchers("/api/util/**").permitAll()
         .anyRequest()
         .authenticated());
         

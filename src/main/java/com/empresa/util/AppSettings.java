@@ -12,6 +12,9 @@ public class AppSettings {
 	public static final int CATALOGO_06_GRUPO_SANGUINEO = 6;
 	public static final int CATALOGO_07_DIA_DE_LA_SEMANA = 7;
 
+	public static final int ROL_DOCTOR = 2;
+	public static final int ROL_PACIENTE = 3;
+
 	public static final int ACTIVO = 1;
 	public static final int INACTIVO = 0;
 }
