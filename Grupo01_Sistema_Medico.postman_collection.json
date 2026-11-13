@@ -1,0 +1,1422 @@
+{
+	"info": {
+		"name": "Grupo01 - Sistema Medico - Pruebas de alumnos",
+		"description": "Pruebas de los endpoints asignados a cada alumno (registrar, listar, obtener, actualizar y eliminar) y de los combos de /api/util. No requiere token. Ejecutar con el backend levantado en baseUrl.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Alumno 1 - AtencionMedica (N02004876 - Martinez Vivanco Vasco Adriano)",
+			"item": [
+				{
+					"name": "Combo citaMedica - listaCitas",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/util/listaCitas",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"util",
+								"listaCitas"
+							]
+						},
+						"description": "Carga el combo. Valor: `idCita`. Texto: `fechaCita + paciente.nombreCompleto`. Guarda el primer elemento en la variable `idCita`."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"const lista = pm.response.json();",
+									"pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+									"if (lista.length > 0) { pm.collectionVariables.set('idCita', lista[0].idCita); }"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Combo tipoDiagnostico - listaTipoDeDiagnostico",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/util/listaTipoDeDiagnostico",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"util",
+								"listaTipoDeDiagnostico"
+							]
+						},
+						"description": "Carga el combo. Valor: `idDataCatalogo`. Texto: `descripcion`. Guarda el primer elemento en la variable `idTipoDiagnostico`."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"const lista = pm.response.json();",
+									"pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+									"if (lista.length > 0) { pm.collectionVariables.set('idTipoDiagnostico', lista[0].idDataCatalogo); }"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "1. Registrar (POST)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/atencionMedica",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"atencionMedica"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"citaMedica\": { \"idCita\": {{idCita}} },\n  \"tipoDiagnostico\": { \"idDataCatalogo\": {{idTipoDiagnostico}} },\n  \"sintomas\": \"Dolor de cabeza y fatiga.\",\n  \"diagnostico\": \"Cefalea tensional.\",\n  \"tratamiento\": \"Reposo e hidratacion.\",\n  \"peso\": 70.50,\n  \"presionArterial\": \"120/80\",\n  \"temperatura\": 36.50,\n  \"estado\": \"1\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"description": "Registra un nuevo registro. No se envia el id. Guarda el id devuelto."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 201 (creado)', function () { pm.response.to.have.status(201); });",
+									"const r = pm.response.json();",
+									"pm.test('La respuesta trae el id idAtencion', function () { pm.expect(r.idAtencion).to.be.a('number'); });",
+									"pm.collectionVariables.set('idAtencion', r.idAtencion);"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "2. Listar (GET)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/atencionMedica",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"atencionMedica"
+							]
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('Devuelve una lista', function () { pm.expect(pm.response.json()).to.be.an('array'); });",
+									"pm.test('La lista incluye el registro creado', function () { const id = Number(pm.collectionVariables.get('idAtencion')); pm.expect(pm.response.json().some(function (x) { return x.idAtencion === id; })).to.be.true; });"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "3. Obtener por id (GET)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/atencionMedica/{{idAtencion}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"atencionMedica",
+								"{{idAtencion}}"
+							]
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('Devuelve el registro pedido', function () { pm.expect(pm.response.json().idAtencion).to.eql(Number(pm.collectionVariables.get('idAtencion'))); });"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "4. Actualizar (PUT)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/atencionMedica",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"atencionMedica"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idAtencion\": {{idAtencion}},\n  \"citaMedica\": { \"idCita\": {{idCita}} },\n  \"tipoDiagnostico\": { \"idDataCatalogo\": {{idTipoDiagnostico}} },\n  \"sintomas\": \"Dolor de cabeza y fatiga.\",\n  \"diagnostico\": \"Cefalea tensional (actualizado).\",\n  \"tratamiento\": \"Reposo, hidratacion y control en 7 dias.\",\n  \"peso\": 71.20,\n  \"presionArterial\": \"118/76\",\n  \"temperatura\": 36.70,\n  \"estado\": \"1\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"description": "El id va dentro del JSON. Si se omite, el backend crea un registro nuevo."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('Conserva el mismo id', function () { pm.expect(pm.response.json().idAtencion).to.eql(Number(pm.collectionVariables.get('idAtencion'))); });"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "5. Eliminar (DELETE)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/atencionMedica/{{idAtencion}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"atencionMedica",
+								"{{idAtencion}}"
+							]
+						},
+						"description": "Elimina el registro creado en el paso 1."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 204 (sin contenido)', function () { pm.response.to.have.status(204); });"
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Alumno 2 - CitaMedica (N04432283 - Cordero Casavilca Cielo Yessenia)",
+			"item": [
+				{
+					"name": "Combo paciente - listaPacientes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/util/listaPacientes",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"util",
+								"listaPacientes"
+							]
+						},
+						"description": "Carga el combo. Valor: `idUsuario`. Texto: `nombreCompleto`. Guarda el primer elemento en la variable `idPaciente`."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"const lista = pm.response.json();",
+									"pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+									"if (lista.length > 0) { pm.collectionVariables.set('idPaciente', lista[0].idUsuario); }"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Combo doctor - listaDoctores",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/util/listaDoctores",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"util",
+								"listaDoctores"
+							]
+						},
+						"description": "Carga el combo. Valor: `idUsuario`. Texto: `nombreCompleto`. Guarda el primer elemento en la variable `idDoctor`."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"const lista = pm.response.json();",
+									"pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+									"if (lista.length > 0) { pm.collectionVariables.set('idDoctor', lista[0].idUsuario); }"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Combo tipoCita - listaTipoDeCita",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/util/listaTipoDeCita",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"util",
+								"listaTipoDeCita"
+							]
+						},
+						"description": "Carga el combo. Valor: `idDataCatalogo`. Texto: `descripcion`. Guarda el primer elemento en la variable `idTipoCita`."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"const lista = pm.response.json();",
+									"pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+									"if (lista.length > 0) { pm.collectionVariables.set('idTipoCita', lista[0].idDataCatalogo); }"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Combo estadoCita - listaEstadoDeCita",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/util/listaEstadoDeCita",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"util",
+								"listaEstadoDeCita"
+							]
+						},
+						"description": "Carga el combo. Valor: `idDataCatalogo`. Texto: `descripcion`. Guarda el primer elemento en la variable `idEstadoCita`."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"const lista = pm.response.json();",
+									"pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+									"if (lista.length > 0) { pm.collectionVariables.set('idEstadoCita', lista[0].idDataCatalogo); }"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "1. Registrar (POST)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/citaMedica",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"citaMedica"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"paciente\": { \"idUsuario\": {{idPaciente}} },\n  \"doctor\": { \"idUsuario\": {{idDoctor}} },\n  \"tipoCita\": { \"idDataCatalogo\": {{idTipoCita}} },\n  \"estadoCita\": { \"idDataCatalogo\": {{idEstadoCita}} },\n  \"fechaCita\": \"2026-12-01\",\n  \"horaCita\": \"09:00:00\",\n  \"motivoConsulta\": \"Control general.\",\n  \"estado\": \"1\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"description": "Registra un nuevo registro. No se envia el id. Guarda el id devuelto."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 201 (creado)', function () { pm.response.to.have.status(201); });",
+									"const r = pm.response.json();",
+									"pm.test('La respuesta trae el id idCita', function () { pm.expect(r.idCita).to.be.a('number'); });",
+									"pm.collectionVariables.set('idCitaCreada', r.idCita);"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "2. Listar (GET)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/citaMedica",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"citaMedica"
+							]
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('Devuelve una lista', function () { pm.expect(pm.response.json()).to.be.an('array'); });",
+									"pm.test('La lista incluye el registro creado', function () { const id = Number(pm.collectionVariables.get('idCitaCreada')); pm.expect(pm.response.json().some(function (x) { return x.idCita === id; })).to.be.true; });"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "3. Obtener por id (GET)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/citaMedica/{{idCitaCreada}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"citaMedica",
+								"{{idCitaCreada}}"
+							]
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('Devuelve el registro pedido', function () { pm.expect(pm.response.json().idCita).to.eql(Number(pm.collectionVariables.get('idCitaCreada'))); });"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "4. Actualizar (PUT)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/citaMedica",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"citaMedica"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idCita\": {{idCitaCreada}},\n  \"paciente\": { \"idUsuario\": {{idPaciente}} },\n  \"doctor\": { \"idUsuario\": {{idDoctor}} },\n  \"tipoCita\": { \"idDataCatalogo\": {{idTipoCita}} },\n  \"estadoCita\": { \"idDataCatalogo\": {{idEstadoCita}} },\n  \"fechaCita\": \"2026-12-02\",\n  \"horaCita\": \"10:30:00\",\n  \"motivoConsulta\": \"Control general (reprogramada).\",\n  \"estado\": \"1\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"description": "El id va dentro del JSON. Si se omite, el backend crea un registro nuevo."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('Conserva el mismo id', function () { pm.expect(pm.response.json().idCita).to.eql(Number(pm.collectionVariables.get('idCitaCreada'))); });"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "5. Eliminar (DELETE)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/citaMedica/{{idCitaCreada}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"citaMedica",
+								"{{idCitaCreada}}"
+							]
+						},
+						"description": "Elimina el registro creado en el paso 1."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 204 (sin contenido)', function () { pm.response.to.have.status(204); });"
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Alumno 3 - EspecialidadMedica (N04432376 - Bravo Ochante Marycielo Helen)",
+			"item": [
+				{
+					"name": "Combo doctor - listaDoctores",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/util/listaDoctores",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"util",
+								"listaDoctores"
+							]
+						},
+						"description": "Carga el combo. Valor: `idUsuario`. Texto: `nombreCompleto`. Guarda el primer elemento en la variable `idDoctor`."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"const lista = pm.response.json();",
+									"pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+									"if (lista.length > 0) { pm.collectionVariables.set('idDoctor', lista[0].idUsuario); }"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Combo especialidadTipo - listaEspecialidadMedica",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/util/listaEspecialidadMedica",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"util",
+								"listaEspecialidadMedica"
+							]
+						},
+						"description": "Carga el combo. Valor: `idDataCatalogo`. Texto: `descripcion`. Guarda el primer elemento en la variable `idEspecialidadTipo`."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"const lista = pm.response.json();",
+									"pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+									"if (lista.length > 0) { pm.collectionVariables.set('idEspecialidadTipo', lista[0].idDataCatalogo); }"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "1. Registrar (POST)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/especialidadMedica",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"especialidadMedica"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"doctor\": { \"idUsuario\": {{idDoctor}} },\n  \"especialidadTipo\": { \"idDataCatalogo\": {{idEspecialidadTipo}} },\n  \"colegiatura\": \"CMP-58492\",\n  \"estado\": \"1\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"description": "Registra un nuevo registro. No se envia el id. Guarda el id devuelto."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 201 (creado)', function () { pm.response.to.have.status(201); });",
+									"const r = pm.response.json();",
+									"pm.test('La respuesta trae el id idEspecialidad', function () { pm.expect(r.idEspecialidad).to.be.a('number'); });",
+									"pm.collectionVariables.set('idEspecialidad', r.idEspecialidad);"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "2. Listar (GET)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/especialidadMedica",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"especialidadMedica"
+							]
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('Devuelve una lista', function () { pm.expect(pm.response.json()).to.be.an('array'); });",
+									"pm.test('La lista incluye el registro creado', function () { const id = Number(pm.collectionVariables.get('idEspecialidad')); pm.expect(pm.response.json().some(function (x) { return x.idEspecialidad === id; })).to.be.true; });"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "3. Obtener por id (GET)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/especialidadMedica/{{idEspecialidad}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"especialidadMedica",
+								"{{idEspecialidad}}"
+							]
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('Devuelve el registro pedido', function () { pm.expect(pm.response.json().idEspecialidad).to.eql(Number(pm.collectionVariables.get('idEspecialidad'))); });"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "4. Actualizar (PUT)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/especialidadMedica",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"especialidadMedica"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idEspecialidad\": {{idEspecialidad}},\n  \"doctor\": { \"idUsuario\": {{idDoctor}} },\n  \"especialidadTipo\": { \"idDataCatalogo\": {{idEspecialidadTipo}} },\n  \"colegiatura\": \"CMP-99999\",\n  \"estado\": \"1\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"description": "El id va dentro del JSON. Si se omite, el backend crea un registro nuevo."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('Conserva el mismo id', function () { pm.expect(pm.response.json().idEspecialidad).to.eql(Number(pm.collectionVariables.get('idEspecialidad'))); });"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "5. Eliminar (DELETE)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/especialidadMedica/{{idEspecialidad}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"especialidadMedica",
+								"{{idEspecialidad}}"
+							]
+						},
+						"description": "Elimina el registro creado en el paso 1."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 204 (sin contenido)', function () { pm.response.to.have.status(204); });"
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Alumno 4 - HistoriaClinica (N04432061 - Trinidad Mautino Leonel Sebastian)",
+			"item": [
+				{
+					"name": "Combo paciente - listaPacientes",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/util/listaPacientes",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"util",
+								"listaPacientes"
+							]
+						},
+						"description": "Carga el combo. Valor: `idUsuario`. Texto: `nombreCompleto`. Guarda el primer elemento en la variable `idPaciente`."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"const lista = pm.response.json();",
+									"pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+									"if (lista.length > 0) { pm.collectionVariables.set('idPaciente', lista[0].idUsuario); }"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Combo grupoSanguineo - listaGrupoSanguineo",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/util/listaGrupoSanguineo",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"util",
+								"listaGrupoSanguineo"
+							]
+						},
+						"description": "Carga el combo. Valor: `idDataCatalogo`. Texto: `descripcion`. Guarda el primer elemento en la variable `idGrupoSanguineo`."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"const lista = pm.response.json();",
+									"pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+									"if (lista.length > 0) { pm.collectionVariables.set('idGrupoSanguineo', lista[0].idDataCatalogo); }"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "1. Registrar (POST)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/historiaClinica",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"historiaClinica"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"paciente\": { \"idUsuario\": {{idPaciente}} },\n  \"numeroHistoria\": \"HC-{{numeroHistoriaPrueba}}\",\n  \"grupoSanguineo\": { \"idDataCatalogo\": {{idGrupoSanguineo}} },\n  \"alergias\": \"Ninguna conocida.\",\n  \"antecedentes\": \"Sin antecedentes relevantes.\",\n  \"estado\": \"1\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"description": "Registra un nuevo registro. No se envia el id. Guarda el id devuelto."
+					},
+					"event": [
+						{
+							"listen": "prerequest",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"// numeroHistoria es UNICO en la base de datos: se genera con la hora actual",
+									"pm.collectionVariables.set('numeroHistoriaPrueba', String(Math.floor(Date.now() / 1000)));"
+								]
+							}
+						},
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 201 (creado)', function () { pm.response.to.have.status(201); });",
+									"const r = pm.response.json();",
+									"pm.test('La respuesta trae el id idHistoriaClinica', function () { pm.expect(r.idHistoriaClinica).to.be.a('number'); });",
+									"pm.collectionVariables.set('idHistoriaClinica', r.idHistoriaClinica);"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "2. Listar (GET)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/historiaClinica",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"historiaClinica"
+							]
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('Devuelve una lista', function () { pm.expect(pm.response.json()).to.be.an('array'); });",
+									"pm.test('La lista incluye el registro creado', function () { const id = Number(pm.collectionVariables.get('idHistoriaClinica')); pm.expect(pm.response.json().some(function (x) { return x.idHistoriaClinica === id; })).to.be.true; });"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "3. Obtener por id (GET)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/historiaClinica/{{idHistoriaClinica}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"historiaClinica",
+								"{{idHistoriaClinica}}"
+							]
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('Devuelve el registro pedido', function () { pm.expect(pm.response.json().idHistoriaClinica).to.eql(Number(pm.collectionVariables.get('idHistoriaClinica'))); });"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "4. Actualizar (PUT)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/historiaClinica",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"historiaClinica"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idHistoriaClinica\": {{idHistoriaClinica}},\n  \"paciente\": { \"idUsuario\": {{idPaciente}} },\n  \"numeroHistoria\": \"HC-{{numeroHistoriaPrueba}}\",\n  \"grupoSanguineo\": { \"idDataCatalogo\": {{idGrupoSanguineo}} },\n  \"alergias\": \"Alergia al polen.\",\n  \"antecedentes\": \"Sin antecedentes relevantes (actualizado).\",\n  \"estado\": \"1\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"description": "El id va dentro del JSON. Si se omite, el backend crea un registro nuevo."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('Conserva el mismo id', function () { pm.expect(pm.response.json().idHistoriaClinica).to.eql(Number(pm.collectionVariables.get('idHistoriaClinica'))); });"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "5. Eliminar (DELETE)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/historiaClinica/{{idHistoriaClinica}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"historiaClinica",
+								"{{idHistoriaClinica}}"
+							]
+						},
+						"description": "Elimina el registro creado en el paso 1."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 204 (sin contenido)', function () { pm.response.to.have.status(204); });"
+								]
+							}
+						}
+					]
+				}
+			]
+		},
+		{
+			"name": "Alumno 5 - HorarioMedico (N03787462 - Alva Camino Max)",
+			"item": [
+				{
+					"name": "Combo doctor - listaDoctores",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/util/listaDoctores",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"util",
+								"listaDoctores"
+							]
+						},
+						"description": "Carga el combo. Valor: `idUsuario`. Texto: `nombreCompleto`. Guarda el primer elemento en la variable `idDoctor`."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"const lista = pm.response.json();",
+									"pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+									"if (lista.length > 0) { pm.collectionVariables.set('idDoctor', lista[0].idUsuario); }"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "Combo diaSemana - listaDiaDeLaSemana",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/util/listaDiaDeLaSemana",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"util",
+								"listaDiaDeLaSemana"
+							]
+						},
+						"description": "Carga el combo. Valor: `idDataCatalogo`. Texto: `descripcion`. Guarda el primer elemento en la variable `idDiaSemana`."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"const lista = pm.response.json();",
+									"pm.test('La lista trae al menos un elemento', function () { pm.expect(lista).to.be.an('array').that.is.not.empty; });",
+									"if (lista.length > 0) { pm.collectionVariables.set('idDiaSemana', lista[0].idDataCatalogo); }"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "1. Registrar (POST)",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/horarioMedico",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"horarioMedico"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"doctor\": { \"idUsuario\": {{idDoctor}} },\n  \"diaSemana\": { \"idDataCatalogo\": {{idDiaSemana}} },\n  \"horaInicio\": \"08:00:00\",\n  \"horaFin\": \"13:00:00\",\n  \"consultorio\": \"Consultorio 201\",\n  \"estado\": \"1\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"description": "Registra un nuevo registro. No se envia el id. Guarda el id devuelto."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 201 (creado)', function () { pm.response.to.have.status(201); });",
+									"const r = pm.response.json();",
+									"pm.test('La respuesta trae el id idHorario', function () { pm.expect(r.idHorario).to.be.a('number'); });",
+									"pm.collectionVariables.set('idHorario', r.idHorario);"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "2. Listar (GET)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/horarioMedico",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"horarioMedico"
+							]
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('Devuelve una lista', function () { pm.expect(pm.response.json()).to.be.an('array'); });",
+									"pm.test('La lista incluye el registro creado', function () { const id = Number(pm.collectionVariables.get('idHorario')); pm.expect(pm.response.json().some(function (x) { return x.idHorario === id; })).to.be.true; });"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "3. Obtener por id (GET)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/horarioMedico/{{idHorario}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"horarioMedico",
+								"{{idHorario}}"
+							]
+						}
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('Devuelve el registro pedido', function () { pm.expect(pm.response.json().idHorario).to.eql(Number(pm.collectionVariables.get('idHorario'))); });"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "4. Actualizar (PUT)",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"url": {
+							"raw": "{{baseUrl}}/api/horarioMedico",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"horarioMedico"
+							]
+						},
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"idHorario\": {{idHorario}},\n  \"doctor\": { \"idUsuario\": {{idDoctor}} },\n  \"diaSemana\": { \"idDataCatalogo\": {{idDiaSemana}} },\n  \"horaInicio\": \"09:00:00\",\n  \"horaFin\": \"14:00:00\",\n  \"consultorio\": \"Consultorio 305\",\n  \"estado\": \"1\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"description": "El id va dentro del JSON. Si se omite, el backend crea un registro nuevo."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 200', function () { pm.response.to.have.status(200); });",
+									"pm.test('Conserva el mismo id', function () { pm.expect(pm.response.json().idHorario).to.eql(Number(pm.collectionVariables.get('idHorario'))); });"
+								]
+							}
+						}
+					]
+				},
+				{
+					"name": "5. Eliminar (DELETE)",
+					"request": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{baseUrl}}/api/horarioMedico/{{idHorario}}",
+							"host": [
+								"{{baseUrl}}"
+							],
+							"path": [
+								"api",
+								"horarioMedico",
+								"{{idHorario}}"
+							]
+						},
+						"description": "Elimina el registro creado en el paso 1."
+					},
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"type": "text/javascript",
+								"exec": [
+									"pm.test('Estado 204 (sin contenido)', function () { pm.response.to.have.status(204); });"
+								]
+							}
+						}
+					]
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8091",
+			"type": "string"
+		},
+		{
+			"key": "idPaciente",
+			"value": "3",
+			"type": "string"
+		},
+		{
+			"key": "idDoctor",
+			"value": "2",
+			"type": "string"
+		},
+		{
+			"key": "idCita",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "idTipoCita",
+			"value": "4",
+			"type": "string"
+		},
+		{
+			"key": "idEstadoCita",
+			"value": "6",
+			"type": "string"
+		},
+		{
+			"key": "idTipoDiagnostico",
+			"value": "10",
+			"type": "string"
+		},
+		{
+			"key": "idEspecialidadTipo",
+			"value": "1",
+			"type": "string"
+		},
+		{
+			"key": "idGrupoSanguineo",
+			"value": "23",
+			"type": "string"
+		},
+		{
+			"key": "idDiaSemana",
+			"value": "25",
+			"type": "string"
+		},
+		{
+			"key": "numeroHistoriaPrueba",
+			"value": "0000000001",
+			"type": "string"
+		},
+		{
+			"key": "idAtencion",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "idCitaCreada",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "idEspecialidad",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "idHistoriaClinica",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "idHorario",
+			"value": "",
+			"type": "string"
+		}
+	]
+}
