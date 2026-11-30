@@ -1,0 +1,11 @@
+target/
+.git/
+.gitignore
+.gitattributes
+.settings/
+.project
+.classpath
+.factorypath
+*.sql
+*.postman_collection.json
+README.md

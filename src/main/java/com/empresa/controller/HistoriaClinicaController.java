@@ -7,12 +7,10 @@ import org.springframework.web.bind.annotation.*;
 
 import com.empresa.entity.HistoriaClinica;
 import com.empresa.service.HistoriaClinicaService;
-import com.empresa.util.AppSettings;
 import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/historiaClinica")
-@CrossOrigin(AppSettings.URL_CROSS_ORIGIN)
 @RequiredArgsConstructor
 public class HistoriaClinicaController {
 

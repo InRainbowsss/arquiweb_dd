@@ -7,12 +7,10 @@ import org.springframework.web.bind.annotation.*;
 
 import com.empresa.entity.CitaMedica;
 import com.empresa.service.CitaMedicaService;
-import com.empresa.util.AppSettings;
 import lombok.RequiredArgsConstructor;
 
 @RestController
 @RequestMapping("/api/citaMedica")
-@CrossOrigin(AppSettings.URL_CROSS_ORIGIN)
 @RequiredArgsConstructor
 public class CitaMedicaController {
 

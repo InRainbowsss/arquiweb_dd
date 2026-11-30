@@ -8,6 +8,7 @@ import java.util.stream.Collectors;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Component;
 
@@ -24,8 +25,11 @@ import io.jsonwebtoken.UnsupportedJwtException;
 public class JwtProvider {
     private final static Logger logger = LoggerFactory.getLogger(JwtProvider.class);
 
-    private String secret = "secret";
-    private int expiration = 36000;
+    @Value("${jwt.secret:secret}")
+    private String secret;
+
+    @Value("${jwt.expiration:36000}")
+    private int expiration;
 
     // Método original (lo dejamos para compatibilidad)
     public String generateToken(Authentication authentication){
