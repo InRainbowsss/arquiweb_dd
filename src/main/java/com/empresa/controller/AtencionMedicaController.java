@@ -5,6 +5,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import com.empresa.dto.GraficoItemDto;
 import com.empresa.entity.AtencionMedica;
 import com.empresa.service.AtencionMedicaService;
 import com.empresa.util.AppSettings;
@@ -44,5 +45,27 @@ public class AtencionMedicaController {
     public ResponseEntity<Void> eliminar(@PathVariable Integer id) {
         service.eliminar(id);
         return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/consulta")
+    public ResponseEntity<List<AtencionMedica>> consulta(
+            @RequestParam(defaultValue = "") String diagnostico,
+            @RequestParam(defaultValue = "-1") int idTipoDiagnostico) {
+        return ResponseEntity.ok(service.consultaPorDosCampos(diagnostico, idTipoDiagnostico));
+    }
+
+    @GetMapping("/grafico/tipoDiagnostico")
+    public ResponseEntity<List<GraficoItemDto>> graficoPorTipoDiagnostico() {
+        return ResponseEntity.ok(service.cantidadPorTipoDiagnostico());
+    }
+
+    @GetMapping("/grafico/estado")
+    public ResponseEntity<List<GraficoItemDto>> graficoPorEstado() {
+        return ResponseEntity.ok(service.cantidadPorEstado());
+    }
+
+    @GetMapping("/grafico/doctor")
+    public ResponseEntity<List<GraficoItemDto>> graficoPorDoctor() {
+        return ResponseEntity.ok(service.cantidadPorDoctor());
     }
 }
