@@ -29,7 +29,7 @@ public class SecurityConfig   {
     private final JwtEntryPoint jwtEntryPoint;
     private final JwtProvider jwtProvider;
 
-    @Value("${app.cors.allowed-origins:http://localhost:4200}")
+    @Value("${app.cors.allowed-origins:*}")
     private String allowedOrigins;
     
     @Bean
